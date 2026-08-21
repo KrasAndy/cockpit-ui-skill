@@ -1,25 +1,52 @@
 # Demo Links — Cockpit UI Skill
 
-对应 cockpit-starter 中 7 个 PageTemplate 的 demo URL。
+对应 cockpit-starter 7 个 PageTemplate 的入口。本仓库**不托管在线 demo**(KrasAndy/cockpit-starter 仓库未启用 GitHub Pages)。
 
-| Demo | Starter Route | 描述 |
-|---|---|---|
-| [GIS 总览](https://krasandy.github.io/cockpit-starter/gis) | `/gis` | 多设备分布,设备归属关系 |
-| [大屏驾驶舱](https://krasandy.github.io/cockpit-starter/bigscreen) | `/bigscreen` | 暗色 cockpit 全景 |
-| [人员实时](https://krasandy.github.io/cockpit-starter/personnel-realtime) | `/personnel-realtime` | 区域热力图 + 实时联动 |
-| [轨迹回放](https://krasandy.github.io/cockpit-starter/track-playback) | `/track-playback` | 数字沿线 + 时间轴 |
-| [定位总览](https://krasandy.github.io/cockpit-starter/location-overview) | `/location-overview` | 设备聚合 |
-| [设备详情](https://krasandy.github.io/cockpit-starter/device-detail) | `/device-detail` | 健康度 + 拓扑 |
-| [管线地图](https://krasandy.github.io/cockpit-starter/pipeline-map) | `/pipeline-map` | 桩线分布 + 沿线监控 |
-
-## 本地启动
+## 本地启动(推荐)
 
 ```bash
-npx degit krasandy/cockpit-starter my-app
+npx degit KrasAndy/cockpit-starter my-app
 cd my-app
 npm install
 npm run dev
 # 打开 http://localhost:5173
 ```
 
-每个路由都可手验证 cheatsheet 中的交互类名 + 动画。
+启动后可访问以下路由,验证 cheatsheet 中的交互类名 + 动画:
+
+| 路由 | 演示组件 | 关键 cheatsheet 词汇 |
+|---|---|---|
+| `/gis` | MapCanvas + ResponsiveGrid preset="bigScreen" | hover-elevate / pulse-ring |
+| `/bigscreen` | ResponsiveGrid + KPI row | lift / glow |
+| `/personnel-realtime` | MapCanvas heat colorMode + areaCircles | halo / pulse-ring |
+| `/track-playback` | MapCanvas polyline + pointLabels | pulse-line / pulse-lens |
+| `/location-overview` | SplitPane + MapCanvas + list | drag-handle / active-highlight |
+| `/device-detail` | DataTable compound + Toolbar + Column | hover-glow / click-pulse |
+| `/pipeline-map` | MapCanvas + 桩线分布 | pulse-lens / dimmed |
+
+## Storybook 主题快照
+
+```bash
+npx degit KrasAndy/cockpit-starter my-app
+cd my-app
+npm install
+npm run build-storybook
+# → storybook-static/ 目录(5.5 MB) — 可用任意静态服务器托管
+```
+
+或直接 dev 看实时主题切换:
+
+```bash
+npm run storybook
+# → http://localhost:6006
+```
+
+## 验证清单
+
+启动后按 cheatsheet 逐项验证:
+- [ ] hover 按钮有抬升效果(`.hover-elevate`)
+- [ ] 点击按钮有脉冲反馈(`.click-pulse`)
+- [ ] 切换 light / bigScreenTheme / brandColor 三主题,所有 token 跟随变化
+- [ ] 地图上的告警点位有 `pulse-ring` 动画
+- [ ] 轨迹沿 `pulse-line` 流动
+- [ ] SplitPane 拖拽手柄显示 `drag-handle` 光标
