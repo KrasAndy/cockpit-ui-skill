@@ -2,7 +2,7 @@
 
 > 暗色 cockpit 风格的 UI/UX 词匵与组件库 — 8 类交互词汇 + 8 动画词汇 + 三主题 token + Layout primitives + DataTable compound。npm 包 + GitHub starter 模板 + 本 skill 三位一体。
 
-[![npm](https://img.shields.io/badge/npm-%40krasandy%2Fcockpit--ui-blue)](https://www.npmjs.com/package/@krasandy/cockpit-ui)
+[![npm](https://img.shields.io/badge/npm-%40krasandy%2Fcockpit--ui-lightgrey)](https://github.com/KrasAndy/cockpit-ui#readme)
 [![license](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
 [![version](https://img.shields.io/badge/version-0.1.0-orange)]()
 
@@ -37,10 +37,12 @@
 | 需求 | 解决方式 |
 |---|---|
 | 想快速启动一个 cockpit 风格应用 | `npx degit KrasAndy/cockpit-starter my-app` |
-| 想引入 cockpit UI 组件到现有项目 | `npm install @krasandy/cockpit-ui` |
+| 想引入 cockpit UI 组件到现有项目 | `npm install @krasandy/cockpit-ui`(待 npm publish) |
 | 想让 Claude 帮你写 cockpit 风格代码 | 把本仓库 `~/.claude/skills/cockpit-ui` |
 
 目标用户:**能源/工业驾驶舱开发者**、**暗色 dashboard 设计者**、**B 端 SaaS 前端工程师**。
+
+> **npm 包状态**:`@krasandy/cockpit-ui` v0.1.0 已构建并 push 到 [GitHub](https://github.com/KrasAndy/cockpit-ui),目前**未发布到 npm**。需要本地引用时,用 `file:../krasandy-cockpit-ui` 协议。本 README 顶部 badge 暂为灰色占位。
 
 ---
 
@@ -61,10 +63,13 @@ npm run dev
 - 7 个 PageTemplate(GIS / BigScreen / PersonnelRealtime / TrackPlayback / LocationOverview / DeviceDetail / PipelineMap)
 - Storybook 主题快照
 
-### 方式 2: 装 npm 包到自己项目
+### 方式 2: 装 npm 包到自己项目(待发布)
 
 ```bash
-npm install @krasandy/cockpit-ui @krasandy/react-cockpit-map antd
+# 当前 cockpit-ui 未发布到 npm,请用 file: 协议引用本地构建产物
+npm install @krasandy/cockpit-ui  # 待发布
+# 或本地引用:
+npm install file:../krasandy-cockpit-ui
 ```
 
 ```tsx
@@ -94,17 +99,17 @@ gh repo clone KrasAndy/cockpit-ui-skill ~/.claude/skills/cockpit-ui
 
 ## 三个交付物
 
-| 交付物 | 类型 | 仓库 | 用途 |
+| 交付物 | 类型 | 仓库 | 状态 |
 |---|---|---|---|
-| `@krasandy/cockpit-ui` | npm scoped 包 | https://github.com/KrasAndy/cockpit-ui | 组件库(Library mode) |
-| `cockpit-starter` | degit 模板 | https://github.com/KrasAndy/cockpit-starter | 可运行 7 PageTemplate demo |
-| `cockpit-ui-skill`(本仓库) | Claude skill 模板 | https://github.com/KrasAndy/cockpit-ui-skill | 交互词匵 + cheatsheet |
+| `@krasandy/cockpit-ui` | npm scoped 包 | https://github.com/KrasAndy/cockpit-ui | v0.1.0 已构建,**未发布 npm** |
+| `cockpit-starter` | degit 模板 | https://github.com/KrasAndy/cockpit-starter | v0.1.0 已 push,7 PageTemplate + Storybook |
+| `cockpit-ui-skill`(本仓库) | Claude skill 模板 | https://github.com/KrasAndy/cockpit-ui-skill | v0.1.0 词匵 + cheatsheet |
 
 三者关系:
 ```
 cockpit-ui-skill (Claude 加载)
   ↓ 引用 cheatsheet
-  ↓ 引用 demo-links → cockpit-starter
+  ↓ 引用 demo-links → cockpit-starter (本地 demo)
   ↓ 导出词匵 → @krasandy/cockpit-ui (运行时使用)
 ```
 
@@ -145,7 +150,7 @@ import { LayoutShell, SplitPane, ResponsiveGrid, GridCell } from '@krasandy/cock
 </ResponsiveGrid>
 ```
 
-**设计决策(R10):不做 viewport 响应,大屏/桌面/移动各一套独立 preset**。驾驶舱页面布局复杂,响应式反而降低可观测性。
+**设计决策(详见对话历史):不做 viewport 响应,大屏/桌面/移动各一套独立 preset**。驾驶舱页面布局复杂,响应式反而降低可观测性。
 
 ### DataTable compound
 
@@ -176,7 +181,7 @@ import { DataTable } from '@krasandy/cockpit-ui';
 
 ### Visual Style System
 
-三主题并列,没有核心(决策 R8):
+三主题并列,没有核心:
 
 ```tsx
 import { ThemeProvider, useTheme, themes } from '@krasandy/cockpit-ui';
@@ -270,7 +275,7 @@ CSS variable 注入方式:
 }
 ```
 
-**关键工程:R46 inline CSS 经验** — vite library mode 通过 `aggregate.css` 入口把 CSS emit 到 `dist/style.css`,用户用 `import '@krasandy/cockpit-ui/styles.css'` 引入,Netlify 部署不会丢 CSS。
+**关键工程**:vite library mode 通过 `aggregate.css` 入口把 CSS emit 到 `dist/style.css`,用户用 `import '@krasandy/cockpit-ui/styles.css'` 引入,Netlify 部署不会丢 CSS。
 
 ---
 
@@ -338,7 +343,7 @@ function GISTitle() {
 }
 ```
 
-**设计决策(R12):i18n 可选,不内置** — 让 starter 项目按需包装,降低包体积(2KB→0)。
+**设计决策**:i18n 可选,不内置 — 让 starter 项目按需包装,降低包体积。
 
 ---
 
@@ -361,17 +366,25 @@ function GISTitle() {
 npx degit KrasAndy/cockpit-starter my-app && cd my-app && npm install && npm run dev
 ```
 
+> 在线 demo 暂未托管(KrasAndy/cockpit-starter 仓库未启用 GitHub Pages)。
+
 ---
 
 ## Cheatsheet
 
-加载 [`cheatsheet.md`](./cheatsheet.md) 即可获取完整词匵速查(8 类名 + 8 动画 + token 表 + 梯度)。Claude 在生成 cockpit 风格代码时会自动引用。
+加载 [`cheatsheet.md`](./cheatsheet.md) 即可获取完整词匵速查:
+- 8 交互类名 + 8 动画 keyframe + 12 字段 token 表
+- 字号 7 级 / 间距 5 级 / 圆角 3 级 / 阴影 3 级
+- 5 个核心组件 API(LayoutShell / SplitPane / ResponsiveGrid / DataTable / ThemeProvider)
+- 5 个反模式(不要 hardcode / 不要混用 px / 不要 inline hover / 不要自创主题色 / 不要渐变背景)
+
+Claude 在生成 cockpit 风格代码时会自动引用本 cheatsheet。
 
 ---
 
 ## 架构原则
 
-源自 `deep-interview` Socratic 决策(20 轮收敛,Ambiguity 35%):
+封装自 KrasAndy/大庆油田 AI 智能监查平台的 7 大页面迭代经验(对话记录保留,决策 ID 见 commit history):
 
 | 决策 | 选择 | 替代方案 |
 |---|---|---|
@@ -383,56 +396,33 @@ npx degit KrasAndy/cockpit-starter my-app && cd my-app && npm install && npm run
 | **i18n** | 可选 hook,不内置 | 强制 Provider |
 | **ResponsiveGrid** | 三 preset,不响应式 | viewport 自适应 |
 
-详见 `.omc/specs/deep-interview-uiux-skill-extraction.md`
-
 ---
 
 ## 常见问题
 
 ### Q:为什么不做 viewport 响应式?
-驾驶舱页面布局复杂,响应式会降低可观测性。决策 R10:大屏/桌面/移动各一套独立 preset。
+驾驶舱页面布局复杂,响应式会降低可观测性。决策:大屏/桌面/移动各一套独立 preset。
 
 ### Q:为什么不用 render props?
 Slot props 让组件树更扁平,调试更直观。配合 React DevTools 一目了然。
 
 ### Q:为什么 i18n 不内置?
-降低包体积,让 starter 项目按需包装。详见决策 R12。
+降低包体积,让 starter 项目按需包装。
 
 ### Q:Netlify 部署 CSS 丢失怎么办?
-vite library mode 已经 emit `dist/style.css`,用户 `import '@krasandy/cockpit-ui/styles.css'` 即可。这是 R46 修复后总结的方案。
+vite library mode 已经 emit `dist/style.css`,用户 `import '@krasandy/cockpit-ui/styles.css'` 即可。
 
 ### Q:能否只用 npm 包不装 starter?
-可以。`npm install @krasandy/cockpit-ui` 后直接 import 组件即可。starter 只是为了演示。
+可以。`file:../krasandy-cockpit-ui` 引用本地构建产物即可。starter 只是为了演示。
 
 ### Q:能否自定义主题?
 可以。`themes` 对象导出所有 token,你可以在 ThemeProvider 外层包一层自己的 theme。
 
 ### Q:TypeScript 支持?
-全量严格模式,导出完整 `.d.ts`。`tsc --noEmit` 0 错误。
+全量严格模式,导出完整 `.d.ts`。
 
----
-
-## 浏览器支持
-
-- Chrome ≥ 100
-- Edge ≥ 100
-- Firefox ≥ 100
-- Safari ≥ 15
-
-CSS 用了 `:focus-visible` 和 CSS variable,IE 不支持。
-
----
-
-## 工程验证
-
-| 项目 | 验证命令 | 状态 |
-|---|---|---|
-| `@krasandy/cockpit-ui` tsc | `npm run typecheck` | ✅ 0 errors |
-| `@krasandy/cockpit-ui` build | `npm run build` | ✅ es.js + cjs.js + style.css + d.ts |
-| `cockpit-starter` tsc | `npm run typecheck` | ✅ 0 errors |
-| `cockpit-starter` build | `npm run build` | ✅ 1.1 MB JS |
-| `cockpit-starter` dev | `npm run dev` | ✅ 7 路由 200 |
-| `cockpit-starter` storybook | `npm run build-storybook` | ✅ 5.5 MB 主题快照 |
+### Q:为什么本仓库是 skill 文件而不是源码?
+本 skill 是 Claude 用的**交互词匵 + 设计纪律**,运行时组件代码在 [`@krasandy/cockpit-ui`](https://github.com/KrasAndy/cockpit-ui) 仓库。skill 仓库只承载 Markdown + 一个 publish.sh 脚本。
 
 ---
 
@@ -443,6 +433,7 @@ CSS 用了 `:focus-visible` 和 CSS variable,IE 不支持。
   - DataTable compound
   - ThemeProvider / 三主题
   - i18n 可选 hook
+  - cheatsheet 12 字段完整 token 表
 
 详见 [`CHANGELOG.md`](./CHANGELOG.md)
 
