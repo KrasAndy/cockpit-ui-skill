@@ -11,7 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Initial release
 - SKILL.md: Claude skill manifest (trigger / entry / cheatsheet file)
-- cheatsheet.md: 8 交互类名 + 8 动画 keyframe + 三主题 token 表
+- cheatsheet.md: 三主题 token 表 + 6 个核心组件 API(实导出对齐)
 - demo-links.md: 7 个 PageTemplate 入口
 - README.md: 细粒度使用文档(based on OMC README style)
 
