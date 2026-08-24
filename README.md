@@ -1,6 +1,6 @@
 # Cockpit UI Skill
 
-> 暗色 cockpit 风格的 UI/UX 词匵与组件库 — 8 类交互词汇 + 8 动画词汇 + 三主题 token + Layout primitives + DataTable compound。npm 包 + GitHub starter 模板 + 本 skill 三位一体。
+> 暗色 cockpit 风格的 UI/UX 词库与组件库 — 三主题 token + Layout primitives + DataTable compound + i18n 可选 hook。npm 包 + GitHub starter 模板 + 本 skill 三位一体。
 
 [![npm](https://img.shields.io/badge/npm-%40krasandy%2Fcockpit--ui-lightgrey)](https://github.com/KrasAndy/cockpit-ui#readme)
 [![license](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
@@ -17,8 +17,7 @@
   - [Layout primitives](#layout-primitives)
   - [DataTable compound](#datatable-compound)
   - [Visual Style System](#visual-style-system)
-- [8 个交互类名](#8-个交互类名)
-- [8 个动画 keyframe](#8-个动画-keyframe)
+- [反模式](#反模式)
 - [三主题 token 表](#三主题-token-表)
 - [设计梯度](#设计梯度)
 - [i18n hook](#i18n-hook)
@@ -93,7 +92,7 @@ export function App() {
 gh repo clone KrasAndy/cockpit-ui-skill ~/.claude/skills/cockpit-ui
 ```
 
-然后在 Claude Code 里说"帮我写一个 cockpit 风格的暗色驾驶舱",它会自动加载 `SKILL.md` + `cheatsheet.md` + `demo-links.md`,按本 skill 的词匵生成代码。
+然后在 Claude Code 里说"帮我写一个 cockpit 风格的暗色驾驶舱",它会自动加载 `SKILL.md` + `cheatsheet.md` + `demo-links.md`,按本 skill 的词库生成代码。
 
 ---
 
@@ -103,14 +102,14 @@ gh repo clone KrasAndy/cockpit-ui-skill ~/.claude/skills/cockpit-ui
 |---|---|---|---|
 | `@krasandy/cockpit-ui` | npm scoped 包 | https://github.com/KrasAndy/cockpit-ui | v0.1.0 已构建,**未发布 npm** |
 | `cockpit-starter` | degit 模板 | https://github.com/KrasAndy/cockpit-starter | v0.1.0 已 push,7 PageTemplate + Storybook |
-| `cockpit-ui-skill`(本仓库) | Claude skill 模板 | https://github.com/KrasAndy/cockpit-ui-skill | v0.1.0 词匵 + cheatsheet |
+| `cockpit-ui-skill`(本仓库) | Claude skill 模板 | https://github.com/KrasAndy/cockpit-ui-skill | v0.1.0 词库 + cheatsheet |
 
 三者关系:
 ```
 cockpit-ui-skill (Claude 加载)
   ↓ 引用 cheatsheet
   ↓ 引用 demo-links → cockpit-starter (本地 demo)
-  ↓ 导出词匵 → @krasandy/cockpit-ui (运行时使用)
+  ↓ 导出词库 → @krasandy/cockpit-ui (运行时使用)
 ```
 
 ---
@@ -204,50 +203,7 @@ function Inner() {
 
 主题切换时:`CSS variables` 注入 `:root` + `ConfigProvider token` 同步,antd 组件自动跟随。
 
----
-
-## 8 个交互类名
-
-| 类名 | 用途 | 触发 | CSS 关键属性 |
-|---|---|---|---|
-| `.hover-elevate` | hover 抬升 + 微缩放 | mouseenter | `transform: translateY(-2px) scale(1.02)` |
-| `.hover-glow` | hover 增强发光 | mouseenter | `box-shadow: 0 0 12px var(--color-primary)` |
-| `.click-pulse` | click 触发脉冲 | click | `animation: pulse-ring 0.4s ease-out` |
-| `.focus-ring` | 键盘 focus 环 | focus-visible | `outline: 2px solid var(--color-primary)` |
-| `.drag-handle` | 拖拽抓手(可拖动区域) | dragstart | `cursor: grab / grabbing` |
-| `.active-highlight` | active 状态高亮 | active | `border-color: var(--color-primary)` |
-| `.dimmed` | 暗化(非激活态) | — | `opacity: 0.4 / filter: grayscale(0.6)` |
-| `.lift` | 抬升 + 阴影增强 | active | `box-shadow: 0 8px 24px rgba(0,0,0,0.2)` |
-
-使用:
-```tsx
-<button className="hover-elevate click-pulse focus-ring">
-  操作按钮
-</button>
-```
-
----
-
-## 8 个动画 keyframe
-
-| 名称 | 用途 | duration | 适用场景 |
-|---|---|---|---|
-| `pulse-line` | 线段脉冲流动 | 2s | 地图管线、轨迹、连接线 |
-| `pulse-ring` | 同心圆扩散 | 1.5s | 告警点位、辐射范围 |
-| `pulse-lens` | 沿线光刃滑动 | 3s | 拓扑归属线、攻击链 |
-| `halo` | 光晕呼吸 | 2.5s | 在线设备 hover |
-| `glow` | 发光增强 | 1.8s | 数据高亮、选中态 |
-| `fade-in` | 淡入 | 0.3s | 弹窗、Drawer、tooltip |
-| `lift` | 抬升过渡 | 0.2s | hover / active 状态 |
-| `marquee` | 无缝循环滚动 | 30s | 底部公告、滚动列表 |
-
-使用:
-```css
-.pipe-flow {
-  stroke-dasharray: 10 6;
-  animation: pulse-line 2s linear infinite;
-}
-```
+> **当前 cockpit-ui 未实现全局交互类名(`.hover-elevate` 等)和 keyframe(`@keyframes pulse-line` 等)**。详见 [`cheatsheet.md` § 关于"交互类名 / 动画"词汇](./cheatsheet.md)。
 
 ---
 
@@ -257,16 +213,18 @@ function Inner() {
 |---|---|---|---|
 | `--bg-base` | `#f5f7fa` | `#0a0e1a` | `#ffffff` |
 | `--bg-container` | `#ffffff` | `#0f1729` | `#ffffff` |
-| `--bg-elevated` | `#ffffff` | `#1a2236` | `#f9fafb` |
+| `--bg-elevated` | `#ffffff` | `#1a2332` | `#faf5ff` |
 | `--color-primary` | `#1677ff` | `#00d4ff` | `#7c3aed` |
-| `--color-primary-hover` | `#4096ff` | `#33ddff` | `#8b5cf6` |
-| `--color-text` | `#1f2937` | `#e2e8f0` | `#111827` |
-| `--color-text-secondary` | `#6b7280` | `#94a3b8` | `#6b7280` |
+| `--color-primary-hover` | `#4096ff` | `#33dfff` | `#8b5cf6` |
+| `--color-text` | `#1f2937` | `#e8eef7` | `#1f2937` |
+| `--color-text-secondary` | `#6b7280` | `#8896ab` | `#6b7280` |
 | `--color-success` | `#52c41a` | `#00ff88` | `#10b981` |
 | `--color-warning` | `#faad14` | `#ffaa00` | `#f59e0b` |
 | `--color-danger` | `#ff4d4f` | `#ff3366` | `#ef4444` |
-| `--border-color` | `#e5e7eb` | `#1e293b` | `#e5e7eb` |
-| `--font-family` | system-ui | system-ui | system-ui |
+| `--border-color` | `#e5e7eb` | `#1f2a3d` | `#e5e7eb` |
+| `--font-family` | system-ui stack | system-ui stack | system-ui stack |
+
+> 数值与 `cockpit-ui/src/visual/themes.ts` 实导出对齐。
 
 CSS variable 注入方式:
 ```css
@@ -353,13 +311,13 @@ function GISTitle() {
 
 | 路由 | 演示组件 | 关键 cheatsheet 词汇 |
 |---|---|---|
-| `/gis` | MapCanvas + ResponsiveGrid preset="bigScreen" | hover-elevate / pulse-ring |
-| `/bigscreen` | ResponsiveGrid preset="bigScreen" + KPI row | lift / glow |
-| `/personnel-realtime` | MapCanvas heat colorMode + areaCircles | halo / pulse-ring |
-| `/track-playback` | MapCanvas polyline + pointLabels | pulse-line / pulse-lens |
-| `/location-overview` | SplitPane + MapCanvas + list | drag-handle / active-highlight |
-| `/device-detail` | DataTable compound + Toolbar + Column | hover-glow / click-pulse |
-| `/pipeline-map` | MapCanvas + 桩线分布 | pulse-lens / dimmed |
+| `/gis` | MapCanvas + ResponsiveGrid preset="bigScreen" | ResponsiveGrid / 三主题 token |
+| `/bigscreen` | ResponsiveGrid preset="bigScreen" + KPI row | KPI 字号梯度 |
+| `/personnel-realtime` | MapCanvas heat colorMode + areaCircles | 三主题 token |
+| `/track-playback` | MapCanvas polyline + pointLabels | 三主题 token |
+| `/location-overview` | SplitPane + MapCanvas + list | SplitPane |
+| `/device-detail` | DataTable compound + Toolbar + Column | DataTable compound |
+| `/pipeline-map` | MapCanvas + 桩线分布 | ResponsiveGrid |
 
 本地启动:
 ```bash
@@ -372,11 +330,11 @@ npx degit KrasAndy/cockpit-starter my-app && cd my-app && npm install && npm run
 
 ## Cheatsheet
 
-加载 [`cheatsheet.md`](./cheatsheet.md) 即可获取完整词匵速查:
-- 8 交互类名 + 8 动画 keyframe + 12 字段 token 表
+加载 [`cheatsheet.md`](./cheatsheet.md) 即可获取完整词库速查:
+- 12 字段三主题 token 表(实导出)
 - 字号 7 级 / 间距 5 级 / 圆角 3 级 / 阴影 3 级
-- 5 个核心组件 API(LayoutShell / SplitPane / ResponsiveGrid / DataTable / ThemeProvider)
-- 5 个反模式(不要 hardcode / 不要混用 px / 不要 inline hover / 不要自创主题色 / 不要渐变背景)
+- 6 个核心组件 API(LayoutShell / SplitPane / ResponsiveGrid / DataTable / ThemeProvider / I18nProvider)
+- 5 个反模式(不要 hardcode / 不要混用 px / 不要引用未实现类名 / 不要引用未实现 keyframe / 不要渐变背景)
 
 Claude 在生成 cockpit 风格代码时会自动引用本 cheatsheet。
 
@@ -422,7 +380,7 @@ vite library mode 已经 emit `dist/style.css`,用户 `import '@krasandy/cockpit
 全量严格模式,导出完整 `.d.ts`。
 
 ### Q:为什么本仓库是 skill 文件而不是源码?
-本 skill 是 Claude 用的**交互词匵 + 设计纪律**,运行时组件代码在 [`@krasandy/cockpit-ui`](https://github.com/KrasAndy/cockpit-ui) 仓库。skill 仓库只承载 Markdown + 一个 publish.sh 脚本。
+本 skill 是 Claude 用的**交互词库 + 设计纪律**,运行时组件代码在 [`@krasandy/cockpit-ui`](https://github.com/KrasAndy/cockpit-ui) 仓库。skill 仓库只承载 Markdown + 一个 publish.sh 脚本。
 
 ---
 
