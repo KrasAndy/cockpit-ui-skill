@@ -61,4 +61,4 @@ t('gis.title'); // → 'GIS 总览'
 
 ## 决策依据
 
-本 skill 封装自 KrasAndy/大庆油田 AI 智能监查平台的 7 大页面迭代经验。决策 ID(R10 / R12 / R46 等)的对话记录保留在私有 spec 中,公开仓库不附带以保持轻量。详见本仓库 commit 历史与 README "架构原则" 节。
+Derived from production React dashboard experience。各项架构决策的取舍详见 README "架构原则" 节,本仓库 commit 历史保留完整决策溯源。
