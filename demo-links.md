@@ -12,7 +12,7 @@ npm run dev
 # 打开 http://localhost:5173
 ```
 
-启动后可访问以下路由,验证 cheatsheet 中的交互类名 + 动画:
+启动后可访问以下路由,验证 cheatsheet 中的组件 API 与主题 token:
 
 | 路由 | 演示组件 | 关键 cheatsheet 词汇 |
 |---|---|---|

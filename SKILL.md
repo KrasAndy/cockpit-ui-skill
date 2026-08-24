@@ -1,5 +1,5 @@
 ---
-name: cockpit-ui
+name: cockpit-ui-skill
 license: MIT
 description: 暗色 cockpit 风格的 UI/UX 词库与 cheatsheet。Claude 在开发能源 / 工业驾驶舱、暗色 dashboard、B 端 SaaS 前端时加载本 skill,会按 cheatsheet 中的三主题 token、字号 / 间距 / 圆角 / 阴影梯度、6 个核心组件 API(LayoutShell / SplitPane / ResponsiveGrid / DataTable / ThemeProvider / I18nProvider)以及实际可导出的 React + TypeScript 代码。
 when_to_use: |
@@ -21,7 +21,7 @@ when_to_use: |
 当用户开发 cockpit 风格的暗色驾驶舱 UI,需要参考:
 - 三主题 CSS 变量表(12 字段,实导出)
 - 字号 / 间距 / 圆角 / 阴影梯度
-- 5 个核心组件 API(LayoutShell / SplitPane / ResponsiveGrid / DataTable / ThemeProvider)
+- 6 个核心组件 API(LayoutShell / SplitPane / ResponsiveGrid / DataTable / ThemeProvider / I18nProvider)
 - i18n 可选 hook
 
 ## 入口
