@@ -384,7 +384,7 @@ Claude 在生成 cockpit 风格代码时会自动引用本 cheatsheet。
 
 ## 架构原则
 
-封装自 KrasAndy/大庆油田 AI 智能监查平台的 7 大页面迭代经验(对话记录保留,决策 ID 见 commit history):
+Derived from production React dashboard experience。各项架构决策的取舍如下:
 
 | 决策 | 选择 | 替代方案 |
 |---|---|---|
